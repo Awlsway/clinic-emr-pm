@@ -1,6 +1,6 @@
 # Clinic EMR - Project Management Methodology
 
-**Version:** 1.1 | **Updated:** 2026-11-25 | **For:** AI Agents, Developers, Collaborators
+**Version:** 1.3 | **Updated:** 2026-12-05 | **For:** AI Agents, Developers, Collaborators
 
 ---
 
@@ -11,6 +11,36 @@
 **Contents:** Development methodology (SDLC), repository structure, documentation standards, workflow process, quality expectations.
 
 **Following this methodology is mandatory.**
+
+---
+
+## 📖 Documentation Navigation (Read in This Order)
+
+**For AI Agents Starting Work:**
+
+1. **This Document** (`.pm/README.md`) - Methodology and process ⭐ YOU ARE HERE
+2. **Project Board** (`overview/project-board.md`) - Current status, active milestones, roadmap
+3. **Decision Registry** (`DECISION-REGISTRY.md`) - Master index of all strategic decisions
+4. **Current Milestone** (`milestones/milestone-X.md`) - Detailed plan for active work
+5. **Product README** (`../README.md`) - What the EMR system does (root directory)
+
+**Key Documents:**
+
+| Document | Purpose | Location |
+|----------|---------|----------|
+| **Master Tracker** | Current project status and roadmap | `overview/project-board.md` |
+| **Decision Index** | All architectural and planning decisions | `DECISION-REGISTRY.md` |
+| **Milestones** | Detailed milestone plans (MS1-MS9+) | `milestones/milestone-N.md` |
+| **Issues** | Individual issue tracking documents | `issues/#NNN_MSX_*.md` |
+| **Decisions** | Individual decision records | `decisions/NNN-*.md` |
+| **Meetings** | Meeting notes and discussions | `meetings/YYYY-MM-DD-*.md` |
+| **Templates** | Document templates (DO NOT EDIT) | `*/_TEMPLATE.md` |
+
+**Quick Status Check:**
+- **Where are we?** → `overview/project-board.md` (Milestones Overview table)
+- **What's next?** → `overview/project-board.md` (Current Focus section)
+- **Why did we decide X?** → `DECISION-REGISTRY.md` (find decision, read details)
+- **What's the plan for MS5?** → `milestones/milestone-5.md`
 
 ---
 
@@ -64,6 +94,197 @@
 | **7. Review** | `issues/#NNN_MS*_SDLC7_*`<br>`milestones/milestone-N-review.md` | - | What worked? What improve? Tech debt? Lessons? |
 
 **⚠️ Analysis Phase:** Mandatory - prevents wrong approach, missing risks, underestimating effort.
+
+---
+
+## 📊 Document Update Workflow by Phase
+
+**Purpose:** Define which documents to update at each phase boundary and how agents access "locked" information from previous phases.
+
+### Phase Completion Checklist
+
+Each phase has two types of documents:
+1. **Created**: New issue documents (tracking work in that phase)
+2. **Updated**: Master tracking documents (project board, milestone file, decision registry)
+
+| Phase | Documents Created | Documents Updated | Status Change |
+|-------|-------------------|-------------------|---------------|
+| **Phase 1: Requirements** | Issues #NNN_SDLC1_* (3-4 issues) | • project-board.md (Current Focus)<br>• milestone-X.md (mark started) | 🔴 Not Started → 🟡 In Progress |
+| **Phase 2: Analysis** | Issues #NNN_SDLC2_* (2-3 issues) | • project-board.md (Current Focus)<br>• milestone-X.md (Phase 1 ✅) | Phase 1 ✅, Phase 2 🟡 |
+| **Phase 3: Design** | Issues #NNN_SDLC3_* (3-5 issues)<br>Decisions #NNN-* (if needed) | • project-board.md (Current Focus)<br>• milestone-X.md (Phase 2 ✅)<br>• DECISION-REGISTRY.md (if decisions made) | Phase 2 ✅, Phase 3 🟡 |
+| **Phase 4: Implementation** | Issues #NNN_SDLC4_* (4-6 issues) | • project-board.md (Current Focus)<br>• milestone-X.md (Phase 3 ✅) | Phase 3 ✅, Phase 4 🟡 |
+| **Phase 5: Testing** | Issues #NNN_SDLC5_* (3-4 issues) | • project-board.md (Current Focus)<br>• milestone-X.md (Phase 4 ✅) | Phase 4 ✅, Phase 5 🟡 |
+| **Phase 6: Deployment** | Issues #NNN_SDLC6_* (1-2 issues) | • project-board.md (Current Focus)<br>• milestone-X.md (Phase 5 ✅) | Phase 5 ✅, Phase 6 🟡 |
+| **Phase 7: Review** | Issue #NNN_SDLC7_01_retrospective.md | • project-board.md (Milestone complete, move to next)<br>• milestone-X.md (Phase 6 ✅, add retrospective, mark complete)<br>• README.md (mark milestone complete)<br>• DECISION-REGISTRY.md (batch update) | Phase 6 ✅, Milestone ✅ Complete |
+
+### "Locked" Information Concept
+
+**Definition:** "Locked" = Phase complete ✅, information approved, treated as read-only by future phases.
+
+**Rules:**
+1. **Completed phases are READ-ONLY** - Changes require justification + documentation
+2. **Later phases DEPEND on earlier phases** - Phase 4 (Implementation) uses Phase 3 (Design) specs
+3. **Agents treat locked info as TRUTH** - No guessing, no assumptions
+4. **Changes require updates** - If Phase 1 requirements change during Phase 4, update issue #NNN_SDLC1_* and document why
+
+**What Gets Locked:**
+- Phase 1: Requirements (what to build)
+- Phase 2: Analysis (current state, constraints, feasibility)
+- Phase 3: Design (how to build it, architecture decisions)
+- Phase 4: Implementation (code written, APIs created)
+- Phase 5: Testing (test results, bugs found/fixed)
+- Phase 6: Deployment (deployment verification, production readiness)
+- Phase 7: Review (lessons learned, retrospective)
+
+### How Agents Access Previous Phase Information
+
+**Information Hierarchy (Read Top → Bottom):**
+
+```
+📖 .pm/README.md
+   ↓ "What's the process?" (methodology)
+   
+📊 overview/project-board.md
+   ↓ "What's the current status?" (which phase are we in?)
+   
+📋 milestones/milestone-X.md
+   ↓ "What's the milestone plan?" (objectives, scope, timeline)
+   
+📝 issues/#NNN_SDLCX_*
+   ↓ "What are the details?" (requirements, design, results)
+   
+📖 decisions/NNN-*.md
+   ↓ "Why this choice?" (architectural decisions explained)
+```
+
+**Example: Agent Starting Phase 4 (Implementation) for MS5**
+
+**Agent reads in this order:**
+1. `.pm/README.md` → Understand SDLC process
+2. `overview/project-board.md` → Confirm MS5 is active, Phase 3 complete
+3. `milestones/milestone-5.md` → Understand MS5 objectives and scope
+4. `issues/#042-044_MS5_SDLC1_*` → **LOCKED requirements** (what to build)
+5. `issues/#045-046_MS5_SDLC2_*` → **LOCKED analysis** (constraints, current state)
+6. `issues/#047-050_MS5_SDLC3_*` → **LOCKED design** (database schema, APIs, workflows)
+7. `decisions/007-008-*.md` → **LOCKED design decisions** (why these architectural choices)
+
+**Agent now has COMPLETE CONTEXT** to implement without guessing.
+
+### Master Document Update Details
+
+#### When to Update `overview/project-board.md`:
+
+**At every phase boundary:**
+- Update "Current Focus" section → "MSX Phase Y: [Phase Name] in progress"
+- Update "Active Issues" section → List current phase issues
+- Update "Upcoming Milestones" if planning ahead
+
+**After Phase 7 (Milestone Complete):**
+- Move milestone from "In Progress" to "Complete" in Milestones Overview table
+- Add completion date
+- Update "Current Focus" → Next milestone planning
+- Add milestone to "Completed Work" section
+- Update "Recent Achievements" section
+
+#### When to Update `milestones/milestone-X.md`:
+
+**At Phase 1 start:**
+- Update status: 🔴 Not Started → 🟡 In Progress
+- Add actual start date
+- Mark Phase 1 issues in progress
+
+**At each phase boundary (1→2, 2→3, etc.):**
+- Mark previous phase ✅ Complete
+- Mark current phase 🟡 In Progress
+- Update issue checklist
+
+**After Phase 7 (Milestone Complete):**
+- Update status: 🟡 In Progress → ✅ Complete
+- Add completion date
+- Copy retrospective from issue #NNN_SDLC7_01 to "Retrospective" section
+- Mark all issues ✅ Complete
+- Update "Status History" section
+
+#### When to Update `DECISION-REGISTRY.md`:
+
+**During Phase 3 (Design) - If decisions made:**
+- Add new decisions to "Approved Decisions" section
+- Update decision count statistics
+- Add to "Decisions by Category" section
+
+**After Phase 7 (Review) - Batch update:**
+- Move implemented decisions from "Approved" to "Active"
+- Update "Last Updated" date
+- Review "Deferred Decisions" - remove any addressed in this milestone
+- Update statistics
+
+**When decisions are created in other phases:**
+- Phase 2 (Analysis): If architectural analysis reveals decision point
+- Phase 4 (Implementation): If implementation requires architectural choice (rare - should be in Phase 3)
+
+#### When to Update `README.md` (root):
+
+**After Phase 7 (Milestone Complete):**
+- Update "Next development steps" section
+- Mark completed milestone with ✅ and date
+- Shows users/developers what's been built
+
+### Information Flow Between Phases
+
+**Sequential Flow (Output → Input):**
+
+```
+Phase 1: Requirements
+   OUTPUT: What to build, success criteria, scope
+   LOCKED IN: issues/#NNN_SDLC1_*
+   ↓
+Phase 2: Analysis
+   INPUT: Requirements (from Phase 1)
+   OUTPUT: Current state, constraints, feasibility, options
+   LOCKED IN: issues/#NNN_SDLC2_*
+   ↓
+Phase 3: Design
+   INPUT: Requirements (Phase 1) + Analysis (Phase 2)
+   OUTPUT: Architecture, database schema, APIs, workflows
+   LOCKED IN: issues/#NNN_SDLC3_*, decisions/#NNN-*
+   ↓
+Phase 4: Implementation
+   INPUT: Requirements + Analysis + Design (Phases 1-3)
+   OUTPUT: Working code, migrations, services, UI
+   LOCKED IN: issues/#NNN_SDLC4_*, git commits
+   ↓
+Phase 5: Testing
+   INPUT: Requirements + Implementation (Phases 1 + 4)
+   OUTPUT: Test results, bug reports, UAT guide
+   LOCKED IN: issues/#NNN_SDLC5_*, test files
+   ↓
+Phase 6: Deployment
+   INPUT: Tested code (Phase 5)
+   OUTPUT: Deployed system, deployment verification
+   LOCKED IN: issues/#NNN_SDLC6_*
+   ↓
+Phase 7: Review
+   INPUT: Entire milestone (Phases 1-6)
+   OUTPUT: Retrospective, lessons learned, action items
+   LOCKED IN: issue/#NNN_SDLC7_01, milestone-X.md
+```
+
+**Key Principle:** Each phase DEPENDS on previous phases. Never skip forward.
+
+### Phase Boundary Checklist (Use Every Time)
+
+**When completing ANY phase:**
+
+- [ ] All phase issues marked ✅ Complete in milestone file
+- [ ] Phase deliverables created (issue documents written)
+- [ ] `overview/project-board.md` updated (Current Focus section)
+- [ ] `milestones/milestone-X.md` updated (phase status)
+- [ ] If Phase 3: Check if decisions created → update DECISION-REGISTRY.md
+- [ ] If Phase 7: Update README.md, project-board.md (milestone complete), DECISION-REGISTRY.md (batch update)
+- [ ] Git commit: "docs(MSX): complete SDLC Phase Y - [Phase Name]"
+- [ ] Git push at planning boundary (Phases 1-3), execution boundary (Phases 4-5), or milestone boundary (Phases 6-7)
+
+**Use this checklist to ensure consistent documentation across all milestones.**
 
 ---
 
@@ -271,6 +492,23 @@ clinic-emr/
 ---
 
 ## 🔄 Version History
+
+**v1.3 (2026-12-05):**
+- Added "Document Update Workflow by Phase" section
+- Documented phase completion checklist
+- Documented "locked" information concept
+- Documented how agents access previous phase information
+- Documented master document update process (project-board, milestone files, decision registry)
+- Documented information flow between phases
+- Added phase boundary checklist for consistent documentation
+
+**v1.2 (2026-12-05):**
+- Added "Documentation Navigation" section with reading order
+- Added key documents reference table
+- Added quick status check guide
+- Referenced Decision Registry (DECISION-REGISTRY.md)
+- Highlighted project-board.md as master tracker
+- Updated after MS4 completion
 
 **v1.1 (2026-11-25):**
 - Added file naming convention (MS3+ with SDLC prefix)
