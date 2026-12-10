@@ -31,8 +31,9 @@ Decisions that have been approved and fully implemented in the codebase.
 | **#007** | 2024-12-06 | Break-Glass Verification Method | ✅ Implemented | High | MS6 | [007-break-glass-verification-method.md](decisions/007-break-glass-verification-method.md) |
 | **#008** | 2024-12-06 | Break-Glass Database Schema Strategy | ✅ Implemented | High | MS6 | [008-break-glass-database-schema.md](decisions/008-break-glass-database-schema.md) |
 | **#009** | 2024-12-06 | Break-Glass Session Storage & Notifications | ✅ Implemented | Medium | MS6 | [009-break-glass-session-storage.md](decisions/009-break-glass-session-storage.md) |
+| **#010** | 2024-12-09 | MS7 Multi-Tenant RLS Implementation Patterns | ✅ Implemented | Critical | MS7 | [010-ms7-rls-implementation-patterns.md](decisions/010-ms7-rls-implementation-patterns.md) |
 
-**Total Active Decisions:** 7
+**Total Active Decisions:** 8
 
 ---
 
@@ -94,6 +95,7 @@ Decisions that were made during development but never received formal decision r
 - **#002** - Authentication system with bcrypt, sessions, CSRF protection, audit logging
 - **#003** - RBAC with 7 staff roles, 175 permissions, HL7 FHIR CRUDE operations model
 - **#006** - Multi-tenant architecture with 3-phase rollout (isolation → branding → toggles)
+- **#010** - Multi-tenant RLS implementation patterns (SECURITY DEFINER, BeginTxWithTenant, superadmin middleware)
 
 **Data Model:**
 - **Implicit** - PostgreSQL as primary database
@@ -182,7 +184,15 @@ Chronological view of all formal decisions:
 2026-12-05 ─┼─ #005: MS5/MS6 Sequencing (Clinical First)
             ├─ #006: Multi-Tenant Architecture Strategy
             │
-            └─ [MS5+ Future Decisions]
+2026-12-06 ─┼─ #007: Break-Glass Verification Method
+            ├─ #008: Break-Glass Database Schema Strategy
+            ├─ #009: Break-Glass Session Storage & Notifications
+            │
+            │  [MS6 Development Period]
+            │
+2024-12-09 ─┼─ #010: MS7 Multi-Tenant RLS Implementation Patterns
+            │
+            └─ [MS7+ Future Decisions]
 ```
 
 ---
@@ -198,6 +208,7 @@ Understanding which decisions affect which parts of the system:
 | **#004 Streamlined** | ❌ None | ❌ None | ❌ None | ❌ None | ❌ None | ✅ High |
 | **#005 MS5/MS6 Seq** | ❌ None | ❌ None | ❌ None | ❌ None | ❌ None | ❌ None |
 | **#006 Multi-Tenant** | ✅ Critical | ✅ High | ✅ Medium | ✅ High | ✅ High | ✅ High |
+| **#010 RLS Patterns** | ✅ Critical | ✅ Critical | ⚠️ Low | ✅ Critical | ✅ Medium | ✅ High |
 
 **Legend:** ✅ Impact exists, ❌ No impact, ⚠️ Minor impact
 
@@ -230,19 +241,19 @@ Understanding which decisions affect which parts of the system:
 
 ## Decision Statistics
 
-**Total Decisions Tracked:** 11
-- Formal Decision Records: 5 (002-006)
+**Total Decisions Tracked:** 17
+- Formal Decision Records: 9 (002-010, excluding #001 and #006 from active)
 - Implicit Decisions: 9
 - Deferred Topics: 7
 
 **By Status:**
-- ✅ Implemented: 3
-- ✅ Approved (Pending): 2
+- ✅ Implemented: 8 (002, 003, 004, 005, 007, 008, 009, 010)
+- ✅ Approved (Pending): 1 (006)
 - 🟡 Deferred: 7
 - 📝 Implicit: 9
 
 **By Impact:**
-- 🔴 Critical: 2 (Authentication, RBAC)
+- 🔴 Critical: 4 (Authentication, RBAC, Multi-Tenant Strategy, RLS Patterns)
 - 🟡 High: 7
 - 🟢 Medium: 7
 - ⚪ Low: 4
@@ -252,7 +263,9 @@ Understanding which decisions affect which parts of the system:
 - MS3: 2 decisions
 - MS4: 0 formal decisions (3 implicit)
 - MS5-MS6: 1 decision (sequencing)
-- MS7-MS9: 1 decision (multi-tenant)
+- MS6: 3 decisions (break-glass features)
+- MS7: 2 decisions (strategy #006, implementation patterns #010)
+- MS8-MS9: 0 (multi-tenant phases 2-3)
 - Future: 7 deferred topics
 
 ---
